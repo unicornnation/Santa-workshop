@@ -1,33 +1,169 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Santa's Wish Workshop</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Santa's Wish Workshop Portal & Sponsor Hub</title>
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#0d1117;color:#f0f6fc}
-header{background:linear-gradient(135deg,#2a0a12,#161b22 55%,#1e1333);padding:1.8rem 1rem;text-align:center;border-bottom:1px solid #30363d}
-.wrap{max-width:1040px;margin:0 auto;padding:1rem}
-.tabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
-.tab{background:#161b22;color:#f0f6fc;border:1px solid #30363d;padding:.5rem .9rem;border-radius:8px;cursor:pointer}
-.tab.active{background:#eab308;color:#111;font-weight:700}
-.sec{display:none}.sec.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.9rem}
-.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1rem}
-.btn{background:#eab308;color:#111;padding:.45rem .8rem;border-radius:7px;text-decoration:none;font-weight:700;display:inline-block;margin-top:.6rem}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem;margin-top:.8rem}
-.bt{background:#161b22;color:#f0f6fc;border:1px solid #30363d;border-radius:8px;padding:.5rem;cursor:pointer}
-input{width:100%;padding:.55rem;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#f0f6fc;margin-bottom:.9rem;box-sizing:border-box}
-</style></head>
-<body><header><h1>🎄 Santa's Wish Workshop</h1><p style="color:#8b949e">Majestically Savage Dream Productions Kingdom, LLC • Coralville &amp; Cedar Rapids, IA • vzankoski2@gmail.com</p>
-<a class="btn" href="mailto:vzankoski2@gmail.com?subject=Santa's%20Wish%20Workshop%20Sponsorship">Sponsor / Coordinate</a></header>
-<div class="wrap"><p style="background:#161b22;padding:.75rem;border-radius:8px;border:1px solid #30363d;font-size:.9rem">Aliases allowed for privacy. Cash App payouts require recipient email confirmation upon receipt.</p>
-<div class="tabs"><button class="tab active" onclick="sw('w',this)">🎁 Wish List</button><button class="tab" onclick="sw('b',this)">🧺 60-Basket Tracker</button><button class="tab" onclick="sw('d',this)">📄 Sponsor Packet</button></div>
-<div id="w" class="sec active"><input id="q" placeholder="Search wishes..." oninput="rw()"><div id="wg" class="grid"></div></div>
-<div id="b" class="sec"><p id="bs" style="color:#eab308;font-weight:700"></p><div id="bg" class="bgrid"></div></div>
-<div id="d" class="sec"><div class="card"><h3>Holiday Donation Sponsor Packet</h3><p style="color:#8b949e">Sponsor specific Wish IDs, contribute to Holiday Cheer / Winter Apparel / Meal Pools, back the 60-basket Christmas food drive ($65–$140 est. each), or sponsor under-$50 Parent &amp; Neighbor bundles (PP-001+).</p><a class="btn" href="mailto:vzankoski2@gmail.com?subject=Sponsor%20Packet%20Request">Email vzankoski2@gmail.com</a></div></div></div>
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1b2434;--line:#2a364d;--txt:#f3f6fb;--mut:#9aa8bd;--gold:#f5b727;--red:#e11d48;--grn:#16a34a;--pur:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+.hero{background:radial-gradient(circle at top,#3b0d1b 0%,var(--panel) 55%,#141029 100%);border-bottom:1px solid var(--line);padding:2rem 1.25rem;text-align:center}
+.tag{display:inline-block;background:rgba(245,183,39,.14);color:var(--gold);border:1px solid rgba(245,183,39,.38);padding:.28rem .8rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.6rem}
+h1{margin:.2rem 0 .5rem;font-size:1.85rem}.hero p{max-width:740px;margin:0 auto 1.2rem;color:var(--mut)}
+.wrap{max-width:1160px;margin:0 auto;padding:1.25rem 1rem 4rem}
+.guard{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);border-radius:10px;padding:.85rem 1rem;font-size:.88rem;margin-bottom:1.2rem}
+.nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.nb{background:var(--panel);color:var(--txt);border:1px solid var(--line);padding:.55rem .95rem;border-radius:8px;font-weight:600;cursor:pointer}
+.nb.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.pane{display:none}.pane.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:1.1rem}
+input,select,textarea{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:.58rem .8rem;font-size:.92rem}
+input.grow{flex:1;min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.4rem}
+.wid{color:var(--gold);font-weight:800;font-size:.88rem}.pill{font-size:.74rem;background:var(--panel2);border:1px solid var(--line);color:#d8b4fe;padding:.15rem .55rem;border-radius:6px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.btn{background:var(--grn);color:#fff;border:none;border-radius:8px;padding:.48rem .85rem;font-weight:700;cursor:pointer;text-decoration:none;font-size:.85rem;display:inline-block}
+.btn-g{background:var(--gold);color:#111}.btn-o{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;margin-bottom:1rem}
+.track{height:12px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:.6rem 0}
+.fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--grn));width:0;transition:width .25s}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:.55rem}
+.bt{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:.65rem;color:var(--txt);cursor:pointer;text-align:left}
+.bt.Sponsored{border-color:var(--gold);background:rgba(245,183,39,.09)}.bt.Delivered{border-color:var(--grn);background:rgba(22,163,74,.14)}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.15rem;margin-bottom:.9rem}
+.bg{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:1rem;z-index:60}
+.bg.open{display:flex}.dlg{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:540px;width:100%;padding:1.4rem;max-height:90vh;overflow:auto}
+.fg{margin-bottom:.85rem}.fg label{display:block;font-size:.83rem;color:var(--mut);margin-bottom:.28rem}.fg input,.fg select,.fg textarea{width:100%}
+.toast{position:fixed;bottom:1rem;right:1rem;background:var(--panel2);border:1px solid var(--gold);color:var(--txt);padding:.65rem 1rem;border-radius:10px;display:none;z-index:80;font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="tag">Majestically Savage Dream Productions Kingdom, LLC • Public Portal</div>
+  <h1>🎄 Santa's Wish Workshop &amp; Sponsor Hub</h1>
+  <p>Public holiday wish catalog, interactive 60-basket Christmas food &amp; grocery drive tracker, and sponsor coordination for Coralville, Cedar Rapids &amp; surrounding communities.</p>
+  <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+    <button class="btn btn-g" onclick="openDlg('wishDlg')">+ Submit a Wish</button>
+    <button class="btn" onclick="openDlg('docDlg')">📖 Read Sponsor Packet</button>
+    <a class="btn btn-o" href="mailto:vzankoski2@gmail.com?subject=Santa's%20Wish%20Workshop%20Sponsorship">Email vzankoski2@gmail.com</a>
+  </div>
+</header>
+<div class="wrap">
+  <div class="guard"><strong>Public Access Boundary &amp; Accountability:</strong> Only public wishes, food basket tracking, and public sponsor guidelines are shown here. Requesters may use an alias for privacy; Cash App disbursements require recipient email confirmation upon receipt.</div>
+  <div class="nav">
+    <button class="nb on" onclick="tab('wishes',this)">🎁 Wish Catalog</button>
+    <button class="nb" onclick="tab('baskets',this)">🧺 60-Basket Tracker</button>
+    <button class="nb" onclick="tab('packets',this)">📋 Sponsor &amp; Bundle Info</button>
+  </div>
+  <div id="pane-wishes" class="pane on">
+    <div class="bar">
+      <input class="grow" id="q" placeholder="Search Wish ID, item, size, or category..." oninput="drawW()">
+      <select id="tier" onchange="drawW()">
+        <option value="ALL">All Tiers</option>
+        <option value="VIP">Santa's Always List / VIP</option>
+        <option value="Community">Community Wish List</option>
+        <option value="Winter">Winter Essentials</option>
+        <option value="Parent">Parent Packet (&lt;$50)</option>
+      </select>
+      <button class="btn btn-o" onclick="exportW()">Export JSON</button>
+    </div>
+    <div id="wgrid" class="grid"></div>
+  </div>
+  <div id="pane-baskets" class="pane">
+    <div class="meter">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+        <strong>Christmas Food Baskets, Grocery Meals &amp; Food Gift Cards (FB-001 to FB-060)</strong>
+        <span id="bstat" style="color:var(--gold);font-weight:800">0 / 60 Active</span>
+      </div>
+      <div class="track"><div id="bfill" class="fill"></div></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-o" onclick="resetB()">Reset Baskets</button>
+        <small style="color:var(--mut)">Click any basket to cycle Open → Sponsored → Delivered (saved in your browser).</small>
+      </div>
+    </div>
+    <div id="bgrid" class="bgrid"></div>
+  </div>
+  <div id="pane-packets" class="pane">
+    <div class="doc"><h3>Holiday Donation Sponsor Packet</h3><p style="color:var(--mut)">Sponsor a specific Wish ID in full, contribute to Holiday Cheer / Winter Apparel / Meal Pools, sponsor Christmas food baskets (est. $65–$140 each), or fund under-$50 Parent &amp; Neighbor bundles (PP-001+).</p><button class="btn btn-g" onclick="openDlg('docDlg')">Open Packet Summary</button></div>
+    <div class="doc"><h3>Under-$50 Parent &amp; Neighbor Bundles (PP-001+)</h3><p style="color:var(--mut)">Small, thoughtful bundles under $50 each so children can gift a parent or caregiver, and neighbors who don't receive gifts still get holiday cheer.</p><a class="btn" href="mailto:vzankoski2@gmail.com?subject=Sponsor%20Under-%2450%20Parent%20Packet">Sponsor a Bundle</a></div>
+  </div>
+</div>
+<div id="pledgeDlg" class="bg"><div class="dlg">
+  <h3 id="pTitle" style="margin-top:0">Sponsor Wish</h3>
+  <p id="pSub" style="color:var(--mut);font-size:.9rem"></p>
+  <div class="fg"><label>Sponsor Name or Alias</label><input id="pName" placeholder="Name, business, or alias"></div>
+  <div class="fg"><label>Fulfillment Option</label><select id="pMode"><option>Direct Item Purchase / Delivery</option><option>Grocery / Food / Retail Gift Card</option><option>Pool Contribution / Cash App (Email Receipt Required)</option><option>Housing / Transit / In-Kind Coordination</option></select></div>
+  <div class="fg"><label>Notes</label><textarea id="pNote" rows="2" placeholder="Amount, sizing, or delivery notes..."></textarea></div>
+  <div style="display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap">
+    <button class="btn btn-o" onclick="closeDlg('pledgeDlg')">Close</button>
+    <button class="btn btn-o" onclick="copyPledge()">Copy Pledge</button>
+    <button class="btn btn-g" onclick="emailPledge()">Send via Email</button>
+  </div>
+</div></div>
+<div id="wishDlg" class="bg"><div class="dlg">
+  <h3 style="margin-top:0">Submit a Holiday Wish</h3>
+  <div class="fg"><label>Preferred Name or Privacy Alias</label><input id="wAlias" placeholder="Alias or first name"></div>
+  <div class="fg"><label>Tier</label><select id="wTier"><option value="Community">Community Wish List</option><option value="Winter">Winter Essentials</option><option value="Parent">Parent Packet (&lt;$50)</option></select></div>
+  <div class="fg"><label>Wish Details</label><textarea id="wDesc" rows="3" placeholder="Item, size, winter/transit/food/parent bundle details..."></textarea></div>
+  <div style="display:flex;gap:.5rem;justify-content:flex-end">
+    <button class="btn btn-o" onclick="closeDlg('wishDlg')">Cancel</button>
+    <button class="btn" onclick="addWish()">Add &amp; Email</button>
+  </div>
+</div></div>
+<div id="docDlg" class="bg"><div class="dlg">
+  <h3 style="margin-top:0">Santa's Wish Workshop — Sponsor Summary</h3>
+  <p style="color:var(--mut);font-size:.9rem"><strong>Lead:</strong> Veronica Irene Zankowski (Majestically Savage Dream Productions Kingdom, LLC) • <strong>Contact:</strong> vzankoski2@gmail.com</p>
+  <ul style="color:var(--mut);font-size:.9rem;padding-left:1.2rem">
+    <li><strong>Direct &amp; Pool Sponsorship:</strong> Fund a Wish ID or contribute to Holiday Cheer, Winter Apparel, or Meal Pools.</li>
+    <li><strong>60-Basket Food Drive:</strong> FB-001 to FB-060 Christmas food baskets, grocery meals, and food gift cards (est. $65–$140 each).</li>
+    <li><strong>Parent Packets:</strong> Under-$50 bundles (PP-001+) for kids gifting parents/caregivers and underserved neighbors.</li>
+    <li><strong>Verification &amp; Privacy:</strong> Aliases supported; Cash App payouts require recipient email receipt confirmation.</li>
+  </ul>
+  <div style="text-align:right"><button class="btn btn-g" onclick="closeDlg('docDlg')">Done</button></div>
+</div></div>
+<div id="toast" class="toast"></div>
 <script>
-const W=[["VIP-001","VIP","Secret Santa tree for friends & crew","$500.00"],["VIP-002","VIP","Mr. Heater 9,000 BTU Portable Buddy heater","$90.00"],["VIP-003","VIP","Baby bird with cage & starter setup for a child","$250.00"],["VIP-007","VIP Ultimate","House placement ($0 down, 3 months before first payment)","Partner/TBD"],["VIP-008","VIP","Class B camper van or compact Class C RV donation","In-Kind/TBD"],["WL-003","Community","Reliable work vehicle for working single parent","In-Kind/TBD"],["WL-004","Community","Size 10.5 Nike Air Max sneakers","TBD"],["WL-005","Community","Size XL shirts, 32/34 pants & hats","TBD"],["WL-006","Community","New e-bike and/or e-scooter (primary transit)","TBD"],["WL-008","Community","Alias-Protected Longboarder: Size 15 shoes/boots, 40\" or 38\"x36\" pants (gift receipts), Large winter gloves/hats & sub-zero gear","TBD"],["WTR-001","Winter","Durable winter apparel across all sizes","Apparel Pool"],["WTR-002","Winter","Four-season cold-weather tent","TBD"],["WTR-003","Winter","Fenix HM65R rechargeable LED headlamp","~$95–$110"],["FB-001..060","Food","60 Christmas food baskets, groceries & food gift cards","$65–$140 ea"],["PP-001+","Parent Packet","Under-$50 gift bundles for kids to give parents/neighbors","Under $50"]];
-let B=JSON.parse(localStorage.getItem("sww_b")||"{}");
-function sw(id,el){document.querySelectorAll(".sec").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");el.classList.add("active")}
-function rw(){const q=document.getElementById("q").value.toLowerCase();document.getElementById("wg").innerHTML=W.filter(x=>x.join(" ").toLowerCase().includes(q)).map(x=>`<div class="card"><small style="color:#eab308;font-weight:700">${x[0]} • ${x[1]}</small><h3 style="margin:.35rem 0">${x[2]}</h3><strong>${x[3]}</strong><br><a class="btn" href="mailto:vzankoski2@gmail.com?subject=Sponsor%20${encodeURIComponent(x[0])}">Sponsor</a></div>`).join("")}
-function rb(){let c=0,h="";for(let i=1;i<=60;i++){const k="FB-"+String(i).padStart(3,"0"),v=B[k]||"Open";if(v!=="Open")c++;h+=`<button class="bt" onclick="tg('${k}')"><b>${k}</b><br><small>${v}</small></button>`}document.getElementById("bg").innerHTML=h;document.getElementById("bs").textContent=c+" / 60 Sponsored or Delivered"}
-function tg(k){const v=B[k]||"Open";B[k]=v==="Open"?"Sponsored":v==="Sponsored"?"Delivered":"Open";localStorage.setItem("sww_b",JSON.stringify(B));rb()}
-rw();rb();
-</script></body></html>
+const SEED=[
+  {id:"VIP-001",tier:"VIP",pillar:"Christmas Cheer",desc:"Fill Secret Santa tree with presents for close friends and company crew",target:"$500.00"},
+  {id:"VIP-002",tier:"VIP",pillar:"Christmas Cheer",desc:"Mr. Heater 9,000 BTU Portable Buddy radiant propane heater (up to 225 sq. ft.)",target:"$90.00"},
+  {id:"VIP-003",tier:"VIP",pillar:"Dreams",desc:"Baby bird with cage and starter setup for a child",target:"$250.00"},
+  {id:"WL-007",tier:"VIP",pillar:"Housing & Stability",desc:"Ultimate Wish: House placement with $0 down upfront and 3 months before first payment starts",target:"Partner / TBD"},
+  {id:"VIP-008",tier:"VIP",pillar:"Housing & Mobility",desc:"Drivable updated street-legal Class B camper van or compact Class C RV donation (clean title)",target:"In-Kind / TBD"},
+  {id:"WL-003",tier:"Community",pillar:"Transportation",desc:"Reliable working vehicle for a working single parent who needs transportation to work",target:"In-Kind / TBD"},
+  {id:"WL-004",tier:"Community",pillar:"Apparel",desc:"Size 10.5 Nike Air Max sneakers for an active gentleman",target:"TBD"},
+  {id:"WL-005",tier:"Community",pillar:"Apparel",desc:"Clothing bundle: size XL shirts, 32/34 pants, and hats",target:"TBD"},
+  {id:"WL-006",tier:"Community",pillar:"Transportation",desc:"New e-bike and/or e-scooter for an individual facing hard times (primary transit)",target:"TBD"},
+  {id:"WL-008",tier:"Community",pillar:"Footwear & Sub-Zero Gear",desc:"Alias-Protected Longboarder: Men's shoes size 15, boots size 15, pants 40\" or 38\"x36\" (gift receipts), Large winter gloves/hats & sub-zero outdoor gear",target:"TBD"},
+  {id:"WTR-001",tier:"Winter",pillar:"Winter Protection",desc:"Brand-new durable winter apparel across all sizes (coats, insulated jackets, thermal layers, gloves, hats, boots)",target:"Apparel Pool"},
+  {id:"WTR-002",tier:"Winter",pillar:"Cold-Weather Shelter",desc:"Four-season tent for heavy winter weather and cold-climate protection",target:"TBD"},
+  {id:"WTR-003",tier:"Winter",pillar:"Winter Visibility",desc:"Fenix HM65R rechargeable LED headlamp for low-light and winter outdoor visibility",target:"~$95–$110"},
+  {id:"FB-001..060",tier:"Community",pillar:"Food & Meals",desc:"60 Christmas food baskets, grocery meals, and food establishment gift cards",target:"$65–$140 ea"},
+  {id:"PP-001+",tier:"Parent",pillar:"Holiday Gifting",desc:"Small gift bundles under $50 each for kids to give parents/caregivers and neighbors who don't receive gifts",target:"Under $50.00"}
+];
+let W=JSON.parse(localStorage.getItem("sww_w_v2")||"null")||SEED;
+let B=JSON.parse(localStorage.getItem("sww_b_v2")||"{}");
+let cur=null;
+function notify(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display="none",2600)}
+function tab(id,b){document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));document.querySelectorAll(".nb").forEach(x=>x.classList.remove("on"));document.getElementById("pane-"+id).classList.add("on");b.classList.add("on")}
+function drawW(){const q=document.getElementById("q").value.toLowerCase(),t=document.getElementById("tier").value;
+const list=W.filter(x=>(t==="ALL"||x.tier===t)&&(!q||(x.id+x.tier+x.pillar+x.desc+x.target).toLowerCase().includes(q)));
+document.getElementById("wgrid").innerHTML=list.map(x=>`<div class="card"><div><div class="top"><span class="wid">${x.id}</span><span class="pill">${x.tier} • ${x.pillar}</span></div><h3 style="margin:.35rem 0 .4rem;font-size:1.02rem">${x.desc}</h3></div><div class="foot"><strong>${x.target}</strong><button class="btn btn-g" onclick="openPledge('${x.id}')">Sponsor</button></div></div>`).join("")}
+function drawB(){let c=0,h="";for(let i=1;i<=60;i++){const k="FB-"+String(i).padStart(3,"0"),s=B[k]||"Open";if(s!=="Open")c++;h+=`<button class="bt ${s}" onclick="cyc('${k}')"><div class="wid">${k}</div><small>${s}</small></button>`}
+document.getElementById("bgrid").innerHTML=h;document.getElementById("bstat").textContent=`${c} / 60 Sponsored or Delivered`;document.getElementById("bfill").style.width=`${Math.round(c/60*100)}%`}
+function cyc(k){const s=B[k]||"Open";B[k]=s==="Open"?"Sponsored":s==="Sponsored"?"Delivered":"Open";localStorage.setItem("sww_b_v2",JSON.stringify(B));drawB()}
+function resetB(){B={};localStorage.setItem("sww_b_v2","{}");drawB();notify("60-basket tracker reset")}
+function openPledge(id){cur=W.find(x=>x.id===id);document.getElementById("pTitle").textContent="Sponsor "+cur.id;document.getElementById("pSub").textContent=`${cur.desc} (${cur.target})`;openDlg("pledgeDlg")}
+function pledgeText(){return `Wish: ${cur.id} - ${cur.desc}\nSponsor/Alias: ${document.getElementById("pName").value||"Community Sponsor"}\nOption: ${document.getElementById("pMode").value}\nNotes: ${document.getElementById("pNote").value||"None"}`}
+function copyPledge(){navigator.clipboard?.writeText(pledgeText());notify("Pledge details copied")}
+function emailPledge(){window.location.href=`mailto:vzankoski2@gmail.com?subject=${encodeURIComponent("Santa's Wish Workshop Pledge: "+cur.id)}&body=${encodeURIComponent(pledgeText())}`;closeDlg("pledgeDlg")}
+function addWish(){const alias=document.getElementById("wAlias").value.trim()||"Alias / Neighbor",tier=document.getElementById("wTier").value,desc=document.getElementById("wDesc").value.trim();if(!desc)return notify("Enter wish details first");
+const nw={id:"WISH-"+String(W.length+1).padStart(3,"0"),tier,pillar:"Community Intake",desc:`${desc} (${alias})`,target:"TBD"};
+W.unshift(nw);localStorage.setItem("sww_w_v2",JSON.stringify(W));drawW();closeDlg("wishDlg");notify("Wish added to catalog");window.location.href=`mailto:vzankoski2@gmail.com?subject=${encodeURIComponent("New Wish: "+nw.id)}&body=${encodeURIComponent(`Alias: ${alias}\nTier: ${tier}\nDetails: ${desc}`)}`}
+function exportW(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(W,null,2)],{type:"application/json"}));a.download="santas-wish-workshop-wishes.json";a.click();notify("Wish list JSON exported")}
+function openDlg(id){document.getElementById(id).classList.add("open")}
+function closeDlg(id){document.getElementById(id).classList.remove("open")}
+drawW();drawB();
+</script>
+</body>
+</html>
