@@ -1,1 +1,3 @@
-https://github.com/unicornnation/Santa-workshop.git# Santa-workshop
+# Santa-workshop
+
+Live portal: https://unicornnation.github.io/Santa-workshop/
